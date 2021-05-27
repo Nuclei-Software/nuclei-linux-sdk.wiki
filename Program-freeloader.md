@@ -4,13 +4,15 @@ There are several ways to program the generated freeloader by developer or artif
 2. Program freeloader with the help of Nuclei SDK, no need to compile freeloader
 3. Program freeloader with the help of Nuclei Studio, no need to compile freeloader
 
-# Program freeloader using Nuclei Linux SDK
+For above method 2 and 3, you have downloaded artifacts [bootimages_ux600_sd](https://github.com/Nuclei-Software/nuclei-linux-sdk/suites/2621019046/artifacts/57498142) from https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/799023690.
+
+# 1. Program freeloader using Nuclei Linux SDK
 
 For this, just following guide in Nuclei Linux SDK, see https://github.com/Nuclei-Software/nuclei-linux-sdk#build-freeloader
 
-# Program freeloader using Nuclei SDK
+# 2. Program freeloader using Nuclei SDK
 
 
 
-# Program freeloader using Nuclei Studio
+# 3. Program freeloader using Nuclei Studio
 
