@@ -282,11 +282,11 @@ Select `C Managed Build` in the window.
 
 Then enter the `Project name` and select `Nuclei SDK Project For Nuclei demosoc SoC` as following picture.
 
-![image-20210527111938840](pic\image-20210527111938840.png)
+![image-20210527111938840](./pic/image-20210527111938840.png)
 
 In next window, change `Board` to `nuclei_fpga_eval`, `Core` to `Ux600 (ARCH=rv64imac,ABI=lp64)` and `DOWNLOAD` to `FLASHXIP`.
 
-![image-20210527112426405](pic\image-20210527112426405.png)
+![image-20210527112426405](/pic/image-20210527112426405.png)
 
 The following pages select `Next` until finish.
 
@@ -294,7 +294,7 @@ Right click project and select `Run As -> Run Configurations`.
 
 In opening window, select `GDB OpenOCD Debugging -> Freeloader_debug_openocd`. Then click `Browse` and select `freeloader.elf` which you download before.
 
-![image-20210527114334648](pic\image-20210527114334648.png)
+![image-20210527114334648](/pic/image-20210527114334648.png)
 
 Click `Apply` to save configuration. 
 
@@ -302,11 +302,11 @@ Click `Apply` to save configuration.
 
 Connect the Nuclei DDR200T Development BOARD to your computer. Select `Freeloader_debug_openocd` and `Run` at Tool Bar. Click play button to load freeloader to board as following picture.
 
-![image-20210527115412436](pic\image-20210527115412436.png)
+![image-20210527115412436](/pic/image-20210527115412436.png)
 
 The part of sample output in console is as following picture.
 
-![image-20210527115621219](pic\image-20210527115621219.png)
+![image-20210527115621219](/pic/image-20210527115621219.png)
 
 Sample output in **UART @ 115200bps, Data 8bit, Parity None, Stop Bits 1bit, No Flow Control**.
 
