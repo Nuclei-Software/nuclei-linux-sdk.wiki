@@ -49,6 +49,7 @@ Licensed under GNU GPL v2
 For bug reports, read
         http://openocd.org/doc/doxygen/bugs.html
 0x00000000a0002106 in ?? ()
+(gdb) monitor reset halt
 (gdb) load D:/bootimages_ux600_sd/freeloader/freeloader.elf
 Loading section .text, size 0x7d2b0 lma 0x20000000
 Loading section .interp, size 0x20 lma 0x2007d2b0
