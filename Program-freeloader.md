@@ -4,7 +4,7 @@ There are several ways to program the generated freeloader by developer or artif
 2. Program freeloader with the help of Nuclei SDK, no need to compile freeloader
 3. Program freeloader with the help of Nuclei Studio, no need to compile freeloader
 
-For above method 2 and 3, you have downloaded artifacts [bootimages_ux600_sd](https://github.com/Nuclei-Software/nuclei-linux-sdk/suites/2621019046/artifacts/57498142) from https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/799023690.
+For above method 2 and 3, you have downloaded artifacts [bootimages_ux600_sd](https://github.com/Nuclei-Software/nuclei-linux-sdk/suites/2621019046/artifacts/57498142) from https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/1515139430.
 
 # 1. Program freeloader using Nuclei Linux SDK
 
@@ -20,7 +20,7 @@ Follow guide in [quick start page](https://doc.nucleisys.com/nuclei_sdk/quicksta
 
 * **Step 2: Download freeloader**
 
-Downloaded artifacts [bootimages_ux600_sd](https://github.com/Nuclei-Software/nuclei-linux-sdk/suites/2621019046/artifacts/57498142) from https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/799023690. Then extract it and under the `freeloader` folder you will find `freeloader.elf`. We make the absolute path to `freeloader.elf` as `/path/to/freeloader.elf`.
+Downloaded artifacts [bootimages_ux600_sd](https://github.com/Nuclei-Software/nuclei-linux-sdk/suites/4490508642/artifacts/119677807) from https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/1515139430. Then extract it and under the `freeloader` folder you will find `freeloader.elf`. We make the absolute path to `freeloader.elf` as `/path/to/freeloader.elf`.
 
 * **Step 3: load freeloader.elf**
 
