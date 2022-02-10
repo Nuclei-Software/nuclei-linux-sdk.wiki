@@ -1,4 +1,4 @@
-There are several ways to program the generated freeloader by developer or artifacts downloaded from this SDK's [github action](https://github.com/Nuclei-Software/nuclei-linux-sdk/actions?query=branch%3Adev_nuclei_next) or directly get from us.
+There are several ways to program the generated freeloader by developer or artifacts downloaded from this SDK's [github action][3] or directly get from us.
 
 1. Program freeloader directly using `make upload_freeloader` in linux sdk, compiling freeloader is required.
 2. Program freeloader with the help of Nuclei SDK, no need to compile freeloader
@@ -273,7 +273,7 @@ There are three steps to program freeloader using Nuclei Studio.
 
 Download Nuclei Studio from [Download page of Nuclei Technology website](https://www.nucleisys.com/download.php) based on your OS. Extract and simply run `NucleiStudio.exe` in windows or `NucleiStudio` in Linux.
 
-Downloaded artifacts from [github action](https://github.com/Nuclei-Software/nuclei-linux-sdk/actions?query=branch%3Adev_nuclei_next). Then extract it and under the `freeloader` folder you will find `freeloader.elf`.
+Downloaded artifacts from [github action][3]. Then extract it and under the `freeloader` folder you will find `freeloader.elf`.
 
 * **Step 2: Setup Project**
 
@@ -509,3 +509,4 @@ etc      lib64    mnt      root     sys      var
 
 [1]: https://github.com/Nuclei-Software/nuclei-linux-sdk/suites/4527946936/artifacts/121218332
 [2]: https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/1528963788
+[3]: https://github.com/Nuclei-Software/nuclei-linux-sdk/actions?query=branch%3Adev_nuclei_next
