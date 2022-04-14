@@ -9,6 +9,15 @@ remote: Compressing objects: 100% (138/138), done.
 remote: Total 1057 (delta 84), reused 0 (delta 0), pack-reused 903
 Receiving objects: 100% (1057/1057), 303.82 KiB | 426.00 KiB/s, done.
 Resolving deltas: 100% (654/654), done.
+(base) hqfang@whss1 [11:13:55]:~/workspace/software/reference/nuclei-linux-sdk
+$ git log -1
+commit cb79da15e0c8ab40b3d36ad589d25f043db6fae2 (HEAD -> dev_nuclei_next, origin/dev_nuclei_next, origin/HEAD)
+Author: Huaqi Fang <578567190@qq.com>
+Date:   Wed Apr 13 14:16:53 2022 +0800
+
+    build: change to support old version of mtools in ubuntu 18.04
+
+    Signed-off-by: Huaqi Fang <578567190@qq.com>
 (base) hqfang@whss1 [11:10:23]:~/workspace/software/reference
 $ cd nuclei-linux-sdk/
 (base) hqfang@whss1 [11:10:25]:~/workspace/software/reference/nuclei-linux-sdk
