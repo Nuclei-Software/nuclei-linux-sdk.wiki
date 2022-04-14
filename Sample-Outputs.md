@@ -1,5 +1,7 @@
 # Sample output for git clone
 
+This is a sample output for clone repo using shallow clone with submodule.
+
 ~~~shell
 $ git clone https://gitee.com/Nuclei-Software/nuclei-linux-sdk.git
 Cloning into 'nuclei-linux-sdk'...
@@ -93,4 +95,8 @@ $ git submodule
  67b5b7eb2560c28f94c67e820debdd4e111289ad linux (67b5b7eb2)
  57b8b850b6a00628985b7918a96ccb968e1a3c10 opensbi (57b8b85)
  689711afb6fb2c77fe01d3d638f6ae42a7cd9994 u-boot (689711af)
+$ cd ../
+$ du -sh nuclei-linux-sdk/
+1.7G    nuclei-linux-sdk/
 ~~~
+
