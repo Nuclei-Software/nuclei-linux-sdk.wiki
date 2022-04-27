@@ -508,5 +508,5 @@ etc      lib64    mnt      root     sys      var
 ```
 
 [1]: https://github.com/Nuclei-Software/nuclei-linux-sdk/suites/4527946936/artifacts/121218332
-[2]: https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/1528963788
+[2]: https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/2232759453
 [3]: https://github.com/Nuclei-Software/nuclei-linux-sdk/actions?query=branch%3Adev_nuclei_next
