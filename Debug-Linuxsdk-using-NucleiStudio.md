@@ -15,13 +15,13 @@
     双击NucleiStudio程序，进入如下界面，点击Run 可以看到有Debug Configurations的选项。
     点击Debug Configurations，在左边界面找到**GDB OpenOCD Debugging**，双击"GDB OpenOCD Debugging", 或者右键可以创建新配置New_configuration。右边选项卡Main, Debugger, Startup是需要配置的。如需要映射路径，Source也需要配置。Common，SVD Path 暂未用到。
     
-    ![](./Snipaste_2022-12-05_09-07-42.png)
+    ![](./pic/Snipaste_2022-12-05_09-07-42.png)
     
-    ![](./Snipaste_2022-12-05_09-09-53.png) 
+    ![](./pic/Snipaste_2022-12-05_09-09-53.png) 
 
 - 配置Main 选项卡
     
-    ![](./Snipaste_2022-12-05_09-16-49.png)
+    ![](./pic/Snipaste_2022-12-05_09-16-49.png)
 
 - 配置Debugger 选项卡
 
@@ -31,13 +31,13 @@
 
     下图中openocd 是修改过的，所以没有使用IDE中自带的openocd。
     
-    ![](./Snipaste_2022-12-05_09-24-41.png)
+    ![](./pic/Snipaste_2022-12-05_09-24-41.png)
 
 - 配置Startup 选项卡
 
     如果需要加载符号表，需要选上Load Symbols
     
-    ![](./Snipaste_2022-12-05_09-27-05.png)
+    ![](./pic/Snipaste_2022-12-05_09-27-05.png)
 
 - 配置Source 选项卡
 
@@ -45,13 +45,13 @@
 
     第一次使用时可以不配置path mapping，调试器会提示你找不到汇编对应的文件，这个时候再编辑路径映射。
     
-    ![](./Snipaste_2022-12-05_09-36-52.png)
+    ![](./pic/Snipaste_2022-12-05_09-36-52.png)
 
 - 其他选项卡
 
     Common，SVD Path 没有用到。Debug Config 编写完成后，可以点击Apply 来保存配置，点击Debug 则可以开始调试。
     
-    ![](./Snipaste_2022-12-05_09-40-59.png)
+    ![](./pic/Snipaste_2022-12-05_09-40-59.png)
 
 ## 2.Debug Program
 
@@ -63,21 +63,23 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
 
     方法2：点击IDE主界面上靠右边的小虫子按钮，会弹出所有debug 配置项，选择对应配置项启动调试。
     
-    ![](./Snipaste_2022-12-02_17-07-06.png)
+    ![](./pic/Snipaste_2022-12-02_17-07-06.png)
+
+- 修改PC指针
 
     下图Linux内核代码中加入了死循环"asm volatile("j .")“ 指令，让cpu运行到此处时停下来，jtag调试器连上开发板就可以从断点位置开始调试了，调试前需要将pc值加4，让cpu从下一条指令开始执行。可以在下一条汇编代码上，右击鼠标选择Move to Line 来完成pc+4的功能。如没有加死循环指令，jtag 调试器连接开发板就是连上那一刻pc指向的指令，这个时候不需要改pc值。
     
-    ![](./Snipaste_2022-12-02_17-10-44.png)
+    ![](./pic/Snipaste_2022-12-02_17-10-44.png)
 
 - 设置断点
 
     单步跟踪时，需要切换到指令模式，就是i-> 这个图标点击一下。在指令前双击可设置断点
     
-    ![](./Snipaste_2022-12-05_11-27-08.png)
+    ![](./pic/Snipaste_2022-12-05_11-27-08.png)
 
 - 查看函数调用栈，寄存器，变量，断点，表达式，汇编
 
-    ![](./Snipaste_2022-12-05_11-43-50.png)
+    ![](./pic/Snipaste_2022-12-05_11-43-50.png)
 
 - 查看内存
 
@@ -85,11 +87,11 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
 
     如Memory 标签没有显示，可以在界面上选Window->Show View->Memory
 
-    ![](./Snipaste_2022-12-05_14-25-50.png)
+    ![](./pic/Snipaste_2022-12-05_14-25-50.png)
 
 - 手动输入gdb 命令
 
-    ![](./Snipaste_2022-12-05_11-50-45.png)
+    ![](./pic/Snipaste_2022-12-05_11-50-45.png)
 
 ## 3.QA
 
@@ -97,4 +99,4 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
     
     出现这个错误提示，一般是跨image 调试时，出现此地址不在当前调试镜像内存范围内，所以跨镜像调试前，需要把断点删掉，以免出现错误调试。
 
-    ![](./Snipaste_2022-12-05_11-31-20.png)
+    ![](./pic/Snipaste_2022-12-05_11-31-20.png)
