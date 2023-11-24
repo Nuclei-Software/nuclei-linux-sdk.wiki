@@ -1,4 +1,6 @@
-There are several ways to program the generated freeloader by developer or artifacts downloaded from this SDK's [github action][3] or directly get from us.
+There are several ways to program the generated freeloader by developer or artifacts downloaded from this SDK's [github action for dev_nuclei_next][3] or directly get from us.
+
+> About branch information, check https://github.com/Nuclei-Software/nuclei-linux-sdk/issues/2
 
 1. Program freeloader directly using `make upload_freeloader` in linux sdk, compiling freeloader is required.
 2. Program freeloader with the help of Nuclei SDK, no need to compile freeloader
@@ -509,4 +511,4 @@ etc      lib64    mnt      root     sys      var
 
 [1]: https://github.com/Nuclei-Software/nuclei-linux-sdk/suites/4527946936/artifacts/121218332
 [2]: https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/runs/2232759453
-[3]: https://github.com/Nuclei-Software/nuclei-linux-sdk/actions?query=branch%3Adev_nuclei_next
+[3]: https://github.com/Nuclei-Software/nuclei-linux-sdk/actions/workflows/build.yml?query=branch%3Adev_nuclei_next
