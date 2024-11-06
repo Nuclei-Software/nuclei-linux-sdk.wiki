@@ -100,3 +100,29 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
     出现这个错误提示，一般是跨image 调试时，出现此地址不在当前调试镜像内存范围内，所以跨镜像调试前，需要把断点删掉，以免出现错误调试。
 
     ![](./pic/Snipaste_2022-12-05_11-31-20.png)
+
+-  2.调试过程中重新加载符号表
+    
+    如果需要调试过程中，手动加载符号，可在Debugger Console框中用symbol-file 命令来更新符号表。  
+    `symbol-file Y:\\home\\guibing\\nuclei-linux-sdk\\work\\evalsoc\\linux\\vmlinux `
+
+-  3.调试过程中没有源码对应
+    
+    可能的情况：
+    - 1.编译，链接时没有加-g选项
+    - 2.加载elf和源码不是同一个工程
+
+-  4.uboot 重定位后符号对不上如何调试
+    
+    可以先按键中断uboot的自动启动，使其停在uboot 控制台界面，然后在Debugger Console中，输入如下命令获取符号偏移，并使用-o 参数重新加载符号表，加载完成后，单步跟踪代码就可以对上。
+
+```
+# 获取符号偏移
+p /x ((gd_t*)$gp)->reloc_off
+$2 = 0x7dd8e000
+# 用-o 参数重新加载符号表
+symbol-file Y:\\home\\guibing\\nuclei-linux-sdk\\work\\evalsoc\\u-boot\\u-boot -o 0x7dd8e000
+Load new symbol table from "Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot\u-boot"? (y or n) [answered Y; input not from terminal]
+Reading symbols from Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot\u-boot...
+```
+
