@@ -57,6 +57,8 @@
 
 IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，IDE上是以图形化呈现功能，人机交互IDE界面会更友好一些。
 
+> Nuclei Studio IDE里面的 **Debugger Console** Tab里面是可以直接输入gdb命令的，关于gdb命令的使用参见 gdb手册 https://sourceware.org/gdb/current/onlinedocs/gdb.html/ ， 也可以网上查看gdb相关的使用方法，这里网上有很多教程，不予赘述。
+
 - 启动调试功能
 
     方法1：在刚配置完debug configure之后直接点击右下角Debug 按钮，
@@ -103,7 +105,7 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
 
 -  2.调试过程中重新加载符号表
     
-    如果需要调试过程中，手动加载符号，可在Debugger Console框中用symbol-file 命令来更新符号表。  
+    如果需要调试过程中，手动加载符号，可在**Debugger Console**框中用symbol-file 命令来更新符号表。  
     `symbol-file Y:\\home\\guibing\\nuclei-linux-sdk\\work\\evalsoc\\linux\\vmlinux `
 
 -  3.调试过程中没有源码对应
