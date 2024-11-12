@@ -59,6 +59,9 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
 
 > Nuclei Studio IDE里面的 **Debugger Console** Tab里面是可以直接输入gdb命令的，关于gdb命令的使用参见 gdb手册 https://sourceware.org/gdb/current/onlinedocs/gdb.html/ ， 也可以网上查看gdb相关的使用方法，这里网上有很多教程，不予赘述。
 
+> [!NOTE]
+> 可以在Nuclei Studio IDE里面使能[Instruction Step Mode](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.cdt.doc.user%2Ftasks%2Fcdt_t_disassembly.htm)来使能按指令单步，这样方便定位具体异常出错点
+
 - 启动调试功能
 
     方法1：在刚配置完debug configure之后直接点击右下角Debug 按钮，
@@ -128,3 +131,15 @@ Load new symbol table from "Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot
 Reading symbols from Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot\u-boot...
 ```
 
+- 5. 怎么定位具体异常是啥
+
+根据当前程序所在模式，通过执行 `info reg priv` 获取当前模式。
+
+- 例如M模式，就查看CSR `mepc mcause mtval` 来分别获取异常出错前的位置，异常原因，异常出错信息
+- 而S模式，就查看CSR `sepc scause stval`相关寄存器来定位
+- 通过查看CSR `mtvec`和`stvec`寄存器的值可以获知异常入口基地址，关于标准RISC-V异常CSR详细解析参见手册 riscv-privileged.pdf
+- Nuclei RISC-V处理器里面还额外定义了 `mdcause/sdcause` 来获知进一步异常的原因，详细参见 Nuclei_RISC-V_ISA_Spec.pdf
+
+通过逐步分析异常出错的位置，反推上一级出错点，在对应的位置打断点，结合gdb 按指令单步（`si`）来具体定位出错点。
+
+标准RISC-V CSR的详细解析请参见 [riscv-privileged.pdf]((https://github.com/riscv/riscv-isa-manual/releases/download/riscv-isa-release-ec3b886-2024-11-07/riscv-privileged.pdf)
