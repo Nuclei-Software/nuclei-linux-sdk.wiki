@@ -12,8 +12,8 @@
 
 - 添加Debug Configuration
 
-    双击NucleiStudio程序，进入如下界面，点击Run 可以看到有Debug Configurations的选项。
-    点击Debug Configurations，在左边界面找到**GDB OpenOCD Debugging**，双击"GDB OpenOCD Debugging", 或者右键可以创建新配置New_configuration。右边选项卡Main, Debugger, Startup是需要配置的。如需要映射路径，Source也需要配置。Common，SVD Path 暂未用到。
+    双击NucleiStudio程序，进入如下界面，点击Run 可以看到有**Debug Configurations**的选项。
+    点击**Debug Configurations**，在左边界面找到**GDB OpenOCD Debugging**，双击**GDB OpenOCD Debugging**, 或者右键可以创建新配置**New_configuration**。右边选项卡`Main`, `Debugger`, `Startup`是需要配置的。如需要映射路径，`Source`也需要配置。`Common`，`SVD Path` 暂未用到。
     
     ![](./pic/Snipaste_2022-12-05_09-07-42.png)
     
@@ -27,7 +27,7 @@
 
     如果openocd 与gdb 不是同一台pc，则需要设置remote target 的IP地址。一般NucleiStudio IDE安装目录下有openocd与gdb这两个工具
 
-    cfg文件在Linux SDK中conf/$SOC/目录下，例如demosoc 方案的cfg路径：nuclei-linux-sdk\conf\demosoc\openocd.cfg
+    cfg文件在Linux SDK中`conf/$SOC/` 目录下，例如 evalsoc 方案的cfg路径：`nuclei-linux-sdk\conf\evalsoc\openocd.cfg`
 
     下图中openocd 是修改过的，所以没有使用IDE中自带的openocd。
     
@@ -59,7 +59,7 @@
 
 IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，IDE上是以图形化呈现功能，人机交互IDE界面会更友好一些。
 
-如果想通过gdb加载opensbi/uboot/kernel/rootfs到DDR上，而不是freeloader的方式，请参见 https://github.com/Nuclei-Software/nuclei-linux-sdk/issues/23
+如果想通过gdb加载`opensbi/uboot/kernel/rootfs`到DDR上，而不是`freeloader`的方式，请参见 https://github.com/Nuclei-Software/nuclei-linux-sdk/issues/23
 
 
 > Nuclei Studio IDE里面的 **Debugger Console** Tab里面是可以直接输入gdb命令的，关于gdb命令的使用参见 gdb手册 https://sourceware.org/gdb/current/onlinedocs/gdb.html/ ， 也可以网上查看gdb相关的使用方法，这里网上有很多教程，不予赘述。
@@ -142,8 +142,8 @@ Reading symbols from Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot\u-boot
 
 - 例如M模式，就查看CSR `mepc mcause mtval` 来分别获取异常出错前的位置，异常原因，异常出错信息
 - 而S模式，就查看CSR `sepc scause stval`相关寄存器来定位
-- 通过查看CSR `mtvec`和`stvec`寄存器的值可以获知异常入口基地址，关于标准RISC-V异常CSR详细解析参见手册 riscv-privileged.pdf
-- Nuclei RISC-V处理器里面还额外定义了 `mdcause/sdcause` 来获知进一步异常的原因，详细参见 Nuclei_RISC-V_ISA_Spec.pdf
+- 通过查看CSR `mtvec`和`stvec`寄存器的值可以获知异常入口基地址，关于标准RISC-V异常CSR详细解析参见手册 **riscv-privileged.pdf**
+- Nuclei RISC-V处理器里面还额外定义了 `mdcause/sdcause` 来获知进一步异常的原因，详细参见 **Nuclei_RISC-V_ISA_Spec.pdf**
 
 通过逐步分析异常出错的位置，反推上一级出错点，在对应的位置打断点，结合gdb 按指令单步（`si`）来具体定位出错点。
 
