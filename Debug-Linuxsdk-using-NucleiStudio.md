@@ -125,13 +125,14 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
 
 -  3.调试过程中没有源码对应
     
-    可能的情况：
-    - 1.编译，链接时没有加-g选项
+    **可能的情况**：
+    - 1.编译，链接时没有加`-g`选项
     - 2.加载elf和源码不是同一个工程
 
 -  4.uboot 重定位后符号对不上如何调试
     
-    可以先按键中断uboot的自动启动，使其停在uboot 控制台界面，然后在Debugger Console中，输入如下命令获取符号偏移，并使用-o 参数重新加载符号表，加载完成后，单步跟踪代码就可以对上。
+    可以先按键中断uboot的自动启动，使其停在uboot 控制台界面，然后在**Debugger Console**中，输入如下命令获取符号偏移，
+    并使用`-o` 参数重新加载符号表，加载完成后，单步跟踪代码就可以对上。
 
 ```shell
 # 获取符号偏移
@@ -147,8 +148,8 @@ Reading symbols from Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot\u-boot
 
 根据当前程序所在模式，通过执行 `info reg priv` 获取当前模式。
 
-- 例如M模式，就查看CSR `mepc mcause mtval` 来分别获取异常出错前的位置，异常原因，异常出错信息
-- 而S模式，就查看CSR `sepc scause stval`相关寄存器来定位
+- 例如**Machine(M)**模式，就查看CSR `mepc mcause mtval` 来分别获取异常出错前的位置，异常原因，异常出错信息
+- 而**Supervisor(S)**模式，就查看CSR `sepc scause stval`相关寄存器来定位
 - 通过查看CSR `mtvec`和`stvec`寄存器的值可以获知异常入口基地址，关于标准RISC-V异常CSR详细解析参见手册 **riscv-privileged.pdf**
 - Nuclei RISC-V处理器里面还额外定义了 `mdcause/sdcause` 来获知进一步异常的原因，详细参见 **Nuclei_RISC-V_ISA_Spec.pdf**
 
