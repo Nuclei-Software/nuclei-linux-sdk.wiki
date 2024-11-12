@@ -7,7 +7,11 @@
 
 下面以调试Linux Kernel 为例子，说明如何使用NucleiStudio IDE来单步调试程序, 其他程序调试可以参考此文档。
 
-## 1.New debug configuration
+关于基本的Nuclei Studio IDE的调试功能参见 https://doc.nucleisys.com/nuclei_tools/ide/projectrun.html
+
+而Nuclei Studio IDE是基于[Eclipse Embedded CDT](https://eclipse-embed-cdt.github.io/)项目，因此很多界面上的功能是一致的，所以搜索Eclipse CDT界面上相关调试使用技巧也基本适用，和具体硬件打交道的可能需要自行辨别下。
+
+## 1.New Debug Configuration
 
 和arm 调试工具类似，使用前需要配置调试参数。
 
