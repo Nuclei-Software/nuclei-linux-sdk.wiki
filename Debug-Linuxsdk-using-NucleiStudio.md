@@ -8,6 +8,7 @@
 下面以调试Linux Kernel 为例子，说明如何使用NucleiStudio IDE来单步调试程序, 其他程序调试可以参考此文档。
 
 ## 1.New debug configuration
+
 和arm 调试工具类似，使用前需要配置调试参数。
 
 - 添加Debug Configuration
@@ -112,9 +113,11 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
     ![](./pic/Snipaste_2022-12-05_11-31-20.png)
 
 -  2.调试过程中重新加载符号表
-    
-    如果需要调试过程中，手动加载符号，可在**Debugger Console**框中用symbol-file 命令来更新符号表。  
-    `symbol-file Y:\\home\\guibing\\nuclei-linux-sdk\\work\\evalsoc\\linux\\vmlinux `
+   
+   **注意**: **调试符号表**使用的时候，请务必确保相关的代码编译的时候开启了 `-g`选项，最好调试优化等级能调整到 `-Og` 这样更方便源码对照。关于 `opensbi/uboot/linux kernel`如果开启调试选项，请自行搜索查找，这个和ARM基本一致。  
+   
+    如果需要调试过程中，手动加载符号，可在**Debugger Console**框中用`symbol-file`命令来更新符号表。  
+    `symbol-file Y:\\home\\guibing\\nuclei-linux-sdk\\work\\evalsoc\\linux\\vmlinux`
 
 -  3.调试过程中没有源码对应
     
@@ -126,7 +129,7 @@ IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，
     
     可以先按键中断uboot的自动启动，使其停在uboot 控制台界面，然后在Debugger Console中，输入如下命令获取符号偏移，并使用-o 参数重新加载符号表，加载完成后，单步跟踪代码就可以对上。
 
-```
+```shell
 # 获取符号偏移
 p /x ((gd_t*)$gp)->reloc_off
 $2 = 0x7dd8e000
