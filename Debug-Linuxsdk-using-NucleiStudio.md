@@ -147,4 +147,4 @@ Reading symbols from Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot\u-boot
 
 通过逐步分析异常出错的位置，反推上一级出错点，在对应的位置打断点，结合gdb 按指令单步（`si`）来具体定位出错点。
 
-标准RISC-V CSR的详细解析请参见 [riscv-privileged.pdf]((https://github.com/riscv/riscv-isa-manual/releases/download/riscv-isa-release-ec3b886-2024-11-07/riscv-privileged.pdf)
+标准RISC-V CSR的详细解析请参见 [riscv-privileged.pdf](https://github.com/riscv/riscv-isa-manual/releases/download/riscv-isa-release-ec3b886-2024-11-07/riscv-privileged.pdf)
