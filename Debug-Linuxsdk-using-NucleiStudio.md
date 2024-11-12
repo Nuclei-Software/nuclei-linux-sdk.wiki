@@ -139,7 +139,7 @@ Load new symbol table from "Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot
 Reading symbols from Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot\u-boot...
 ```
 
-- 5. 怎么定位具体异常是啥
+-  5.怎么定位具体异常是啥
 
 根据当前程序所在模式，通过执行 `info reg priv` 获取当前模式。
 
