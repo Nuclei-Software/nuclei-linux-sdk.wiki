@@ -55,7 +55,12 @@
 
 ## 2.Debug Program
 
+**软件调试的一切前提是务必先排查FPGA SoC原型是否是稳定的，例如如果有DDR，务必确认DDR 8/16/32/64位读写执行（随机，按序）是PASS的没有任何错误的，在一个出错的环境上调试只会错上加错，一团乱麻，其他的外设也是如此，有条件先通过裸机都验证完毕再上Linux内核调试，且我们的原型环境是日常CI回归跑Linux的，所以一般而言不会有问题的。**
+
 IDE上调试和gdb 调试原理上是一样的，只是gdb 输入的是命令，IDE上是以图形化呈现功能，人机交互IDE界面会更友好一些。
+
+如果想通过gdb加载opensbi/uboot/kernel/rootfs到DDR上，而不是freeloader的方式，请参见 https://github.com/Nuclei-Software/nuclei-linux-sdk/issues/23
+
 
 > Nuclei Studio IDE里面的 **Debugger Console** Tab里面是可以直接输入gdb命令的，关于gdb命令的使用参见 gdb手册 https://sourceware.org/gdb/current/onlinedocs/gdb.html/ ， 也可以网上查看gdb相关的使用方法，这里网上有很多教程，不予赘述。
 
