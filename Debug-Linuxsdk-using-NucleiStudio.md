@@ -148,8 +148,8 @@ Reading symbols from Y:\home\guibing\nuclei-linux-sdk\work\evalsoc\u-boot\u-boot
 
 根据当前程序所在模式，通过执行 `info reg priv` 获取当前模式。
 
-- 例如**Machine(M)**模式，就查看CSR `mepc mcause mtval` 来分别获取异常出错前的位置，异常原因，异常出错信息
-- 而**Supervisor(S)**模式，就查看CSR `sepc scause stval`相关寄存器来定位
+- 例如 **Machine(M)** 模式，就查看CSR `mepc mcause mtval` 来分别获取异常出错前的位置，异常原因，异常出错信息
+- 而 **Supervisor(S)** 模式，就查看CSR `sepc scause stval`相关寄存器来定位
 - 通过查看CSR `mtvec`和`stvec`寄存器的值可以获知异常入口基地址，关于标准RISC-V异常CSR详细解析参见手册 **riscv-privileged.pdf**
 - Nuclei RISC-V处理器里面还额外定义了 `mdcause/sdcause` 来获知进一步异常的原因，详细参见 **Nuclei_RISC-V_ISA_Spec.pdf**
 
